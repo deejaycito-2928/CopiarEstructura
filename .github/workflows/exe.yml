@@ -1,0 +1,14 @@
+name: EXE
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - run: tar -xf CopiarEstructura_cpp.zip
+      - run: cmake -B build -A x64
+      - run: cmake --build build --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CopiarEstructura
+          path: build/CopiarEstructura_artefacts/Release/
